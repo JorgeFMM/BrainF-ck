@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build BrainF_ck",
+            "type": "shell",
+            "command": "gcc -g src/main.c -o build/brainf-ck",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
