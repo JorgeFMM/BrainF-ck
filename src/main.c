@@ -18,6 +18,7 @@ int main() {
 
     FILE *fptr = fopen("tests/test1.bf", "r");
     int ch;
+    fpos_t bookmark;
 
     if (fptr == NULL) {
         printf("fopen failed");
@@ -48,23 +49,35 @@ int main() {
             break;
 
         case '.':
-            printf("%c\n", *mem);
+            printf("%d\n", *mem);
             break;
 
-        // case '[':
-        //     break;
+        case '[':
+            if ((*mem) != 0) {
+                fgetpos(fptr, &bookmark);
+            }
+            else {
+                int c;
+                while ((c = fgetc(fptr)) != ']') {}
+            }
+            break;
 
-        // case ']':
-        //     break;
+        case ']':
+            if ((*mem) != 0) {
+                fsetpos(fptr, &bookmark);
+            }
+            break;
         
         default:
             break;
         }
     }
 
-    // for (int i = 0; i < PAGE_SIZE; i++) {
-    //     printf("%d ", mem[i]);
-    // }
+    for (int i = 0; i < PAGE_SIZE; i++) {
+        printf("%d ", mem[i]);
+    }
+
+    printf("\n");
 
     fclose(fptr);
 
